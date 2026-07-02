@@ -1,0 +1,13 @@
+# Dependencias
+node_modules/
+
+# Build
+dist/
+
+# Prisma
+prisma/generated/
+
+# Variables de entorno
+.env
+.env.*
+!.env.example
