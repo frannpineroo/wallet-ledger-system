@@ -1,17 +1,21 @@
+import 'dotenv/config'
 import express from 'express'
-import { PrismaClient } from '@prisma/client'
-import { PrismaPg } from '@prisma/adapter-pg'
-
-const adapter = new PrismaPg({ connectionString: process.env.DATABASE_URL! })
-const prisma = new PrismaClient({ adapter })
+import cors from 'cors'
+import accountsRouter from './routes/accounts'
+import transactionsRouter from './routes/transactions'
+import reportsRouter from './routes/reports'
 
 const app = express()
+app.use(cors({ origin: 'http://localhost:5173' }))
 app.use(express.json())
 
-app.get('/health', async (req, res) => {
-  await prisma.$connect()
+app.get('/health', (req, res) => {
   res.json({ status: 'ok' })
 })
+
+app.use('/accounts', accountsRouter)
+app.use('/transactions', transactionsRouter)
+app.use('/reports', reportsRouter)
 
 app.listen(8000, () => {
   console.log('Backend corriendo en http://localhost:8000')
